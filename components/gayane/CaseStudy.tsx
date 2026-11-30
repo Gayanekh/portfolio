@@ -24,11 +24,12 @@ type Block = { title: string; list: boolean; lines: string[]; items?: { lead?: s
 const blockOf = (section: CaseSection): Block => ({ title: section.title, list: false, lines: section.text ?? [], items: section.items, images: section.images, slots: section.slots });
 
 const SPRING = { type: "spring", bounce: 0, duration: 1.2 } as const;
-const wrap = "mx-auto w-full max-w-[1240px] px-[clamp(1.25rem,4vw,3rem)]";
-const label = "m-0 font-[family-name:var(--font-ui)] text-[11px] font-medium uppercase tracking-[0.14em] text-[#9a9a96]";
-const body = "font-[family-name:var(--font-ui)] text-[clamp(1rem,1.25vw,1.1875rem)] leading-[1.5] tracking-[-0.01em] text-[#efefed]/85";
+export const wrap = "mx-auto w-full max-w-[1240px] px-[clamp(1.25rem,4vw,3rem)]";
+export const label = "m-0 font-[family-name:var(--font-ui)] text-[11px] font-medium uppercase tracking-[0.14em] text-[#9a9a96]";
+export const body = "font-[family-name:var(--font-ui)] text-[clamp(1rem,1.25vw,1.1875rem)] leading-[1.5] tracking-[-0.01em] text-[#efefed]/85";
 
-function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
+// Also used by the all-work page (./AllWork), with the three class strings above.
+export function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   return (
     <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ ...SPRING, delay }} className={className}>
       {children}

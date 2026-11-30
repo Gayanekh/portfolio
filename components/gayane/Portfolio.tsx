@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { ArrowUpRight } from "lucide-react";
 import TemplateRenderer from "@/components/site-templates/core/TemplateRenderer";
 import { scrollPageTo } from "@/lib/scroll";
 import NocturneDev from "@/components/site-templates/sections/nocturne/NocturneDev";
@@ -15,7 +17,14 @@ import { gayaneTemplate } from "@/components/gayane/template";
 // The sections whose lists are shorter than Nocturne's: two disciplines, three
 // roles, nine projects (Portory, NearPaws, Groundwork and Portory's six templates), two figures per case study. About carries the contact too (./AboutContact).
 const Hero = () => <NocturneHero roles={[1, 2, 3]} targets={["uiux", "development"]} />;
-const Work = () => <NocturneWork works={[1, 12, 13, 6, 7, 8, 9, 10, 11]} />;
+const WORKS = [1, 12, 13, 6, 7, 8, 9, 10, 11];
+const ALL_WORK = (
+  <Link href="/gayane-khachatryan/work" className="inline-flex items-center gap-2 self-start rounded-[4px] border border-solid border-primary px-5 py-3 text-[14px] font-medium text-primary no-underline transition-colors duration-300 hover:bg-primary hover:text-card">
+    View all work ({WORKS.length})
+    <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
+  </Link>
+);
+const Work = () => <NocturneWork works={WORKS} action={ALL_WORK} />;
 // Sixteen tools in her stack (Nocturne's own has twelve).
 const STACK = Array.from({ length: 16 }, (_, i) => i + 1);
 const Dev = () => <NocturneDev principles={PRINCIPLES} stack={STACK} />;

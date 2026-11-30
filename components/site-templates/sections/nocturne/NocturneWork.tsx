@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { FieldPicture } from "../../core/blocks";
@@ -21,7 +21,8 @@ import { ease, FieldValue, Frame, gutter, Label, SplitTitle, type, useScrollProg
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-export default function NocturneWork({ works }: { works: number[] }) {
+// `action`, when given, sits under the introduction (a link to all the work).
+export default function NocturneWork({ works, action }: { works: number[]; action?: ReactNode }) {
   const { edit } = useTemplate();
   const still = Boolean(useStillAfterHydration());
   const ref = useRef<HTMLDivElement>(null);
@@ -54,6 +55,7 @@ export default function NocturneWork({ works }: { works: number[] }) {
         <p className={`m-0 max-w-[26rem] ${type.body}`}>
           <FieldValue field="intro" />
         </p>
+        {action}
       </div>
       {pinned && (
         <span className={`flex items-center gap-3 ${type.label}`}>

@@ -1,6 +1,11 @@
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import AllWork from "@/components/gayane/AllWork";
 
-// The portfolio is one page now (the Nocturne template); earlier links land on it.
-export default function GayaneSubPage() {
-  redirect("/gayane-khachatryan");
+// Every project in the portfolio's Work gallery, on one page.
+const TITLE = "All work — Gayane Khachatryan";
+
+export const metadata: Metadata = { title: TITLE, openGraph: { title: TITLE } };
+
+export default function WorkPage() {
+  return <AllWork />;
 }
