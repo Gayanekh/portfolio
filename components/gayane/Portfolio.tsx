@@ -13,9 +13,9 @@ import Header from "@/components/gayane/Header";
 import { gayaneTemplate } from "@/components/gayane/template";
 
 // The sections whose lists are shorter than Nocturne's: two disciplines, three
-// roles, seven projects (Portory and its six templates), two figures per case study. About carries the contact too (./AboutContact).
+// roles, nine projects (Portory, NearPaws, Groundwork and Portory's six templates), two figures per case study. About carries the contact too (./AboutContact).
 const Hero = () => <NocturneHero roles={[1, 2, 3]} targets={["uiux", "development"]} />;
-const Work = () => <NocturneWork works={[1, 6, 7, 8, 9, 10, 11]} />;
+const Work = () => <NocturneWork works={[1, 12, 13, 6, 7, 8, 9, 10, 11]} />;
 // Sixteen tools in her stack (Nocturne's own has twelve).
 const STACK = Array.from({ length: 16 }, (_, i) => i + 1);
 const Dev = () => <NocturneDev principles={PRINCIPLES} stack={STACK} />;

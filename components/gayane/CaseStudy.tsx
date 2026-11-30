@@ -167,6 +167,8 @@ export default function CaseStudy({ item, shots }: { item: Case; shots?: Shots }
     { label: "Year", value: item.year },
     { label: "Tags", value: item.tags },
   ];
+  // The buttons under the subtitle: the project's own list, or its one link, named by what it opens.
+  const buttons = item.links ?? (item.link ? [{ href: item.link.href, label: item.kind === "Portory template" ? "Live preview" : "Live app" }] : []);
   // Three to five pictures under the sections; empty slots (development only) stand in for the missing ones.
   const pictures = (item.images ?? []).slice(0, 5);
   // The sections, numbered in the order they show: a section left with nothing (all TODO, in production) is not shown.
@@ -188,7 +190,7 @@ export default function CaseStudy({ item, shots }: { item: Case; shots?: Shots }
     <MotionConfig reducedMotion="user">
       <main className="min-h-screen overflow-x-clip bg-[#16171a] pb-[clamp(3rem,6vw,5rem)] text-[#efefed]">
         {/* The top bar, pinned as the page scrolls: back to the portfolio on the left; on the right the
-            project's place in the gallery and Show preview (a light outline, lime on hover), which opens its live page in a new tab. */}
+            project's place in the gallery. */}
         <div className="sticky top-0 z-40 bg-[#16171a]/75 backdrop-blur-xl">
           <header className={`${wrap} flex h-16 items-center justify-between gap-6`}>
             <Link href="/gayane-khachatryan" aria-label="Gayane Khachatryan, back to the portfolio" className="font-[family-name:var(--gk-display)] text-[1.125rem] font-medium tracking-[0.04em] text-[#efefed] no-underline transition-colors duration-300 hover:text-[#c6f36b]">
@@ -198,10 +200,6 @@ export default function CaseStudy({ item, shots }: { item: Case; shots?: Shots }
               <span className={`${label} tabular-nums max-sm:hidden`}>
                 {String(at + 1).padStart(2, "0")} / {String(CASES.length).padStart(2, "0")}
               </span>
-              <a href={item.link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-[4px] border border-solid border-[rgb(239_239_237/0.3)] px-3.5 py-2 font-[family-name:var(--font-ui)] text-[13px] font-medium text-[#efefed] no-underline transition-colors duration-300 hover:border-[#c6f36b] hover:text-[#c6f36b]">
-                Show preview
-                <ArrowUpRight aria-hidden="true" className="size-3.5" strokeWidth={1.75} />
-              </a>
             </div>
           </header>
         </div>
@@ -220,6 +218,18 @@ export default function CaseStudy({ item, shots }: { item: Case; shots?: Shots }
           <Reveal delay={0.12}>
             <p className={`${body} m-0 mt-6 max-w-[40rem] !text-[#efefed]/70`}>{item.subtitle}</p>
           </Reveal>
+          {buttons.length > 0 && (
+            <Reveal delay={0.15}>
+              <div className="mt-8 flex flex-wrap gap-3">
+                {buttons.map((entry) => (
+                  <a key={entry.href} href={entry.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-[4px] border border-solid border-[#c6f36b] px-5 py-3 font-[family-name:var(--font-ui)] text-[14px] font-medium text-[#c6f36b] no-underline transition-colors duration-300 hover:bg-[#c6f36b] hover:text-[#16171a]">
+                    {entry.label}
+                    <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
+                  </a>
+                ))}
+              </div>
+            </Reveal>
+          )}
           <dl className="m-0 mt-[clamp(2rem,5vw,4rem)] grid grid-cols-2 gap-x-6 gap-y-6 border-0 border-t border-solid border-[rgb(239_239_237/0.14)] pt-6 md:grid-cols-4">
             {meta.map((entry, i) => (
               <Reveal key={entry.label} delay={0.18 + i * 0.06}>

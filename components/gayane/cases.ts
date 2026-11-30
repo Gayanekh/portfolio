@@ -56,7 +56,10 @@ export interface Case {
   // More sections, numbered on from the status.
   sections?: CaseSection[];
   facts: { value: string; label: string }[];
-  link: { href: string; label: string };
+  // The project’s own page, opened by the button under the subtitle ("Live preview" for a template, "Live app" for a product).
+  link?: { href: string; label: string };
+  // Instead of `link`, for a project with several pages: these buttons (the live app, Storybook).
+  links?: { href: string; label: string }[];
 }
 
 const PALETTES = String(COLOR_PALETTES.length);
@@ -140,6 +143,143 @@ export const CASES: Case[] = [
       { value: "1", label: "address for each site: portory.net/you" },
     ],
     link: { href: "/", label: "Visit Portory" },
+  },
+  {
+    slug: "nearpaws",
+    n: 12,
+    title: "NearPaws",
+    kind: "Prototype",
+    category: "Product",
+    year: "2026",
+    role: ROLE,
+    tags: "Pet care · React · Design system",
+    subtitle: "A pet-care marketplace prototype with its own component library.",
+    image: "/images/gayane/nearpaws.webp",
+    ratio: "md:aspect-[3/2]",
+    phone: "https://nearpaws.vercel.app/",
+    about: [
+      "NearPaws is a prototype for a pet-care service. A pet owner looks for a caregiver who will look after their pet, either at the caregiver’s home or at the owner’s.",
+      "It is a front-end demonstration only: there is no backend and there are no payments, and the caregivers, prices and reviews are fictional. The goal was to design and build a complete, believable product experience, and a maintainable design system behind it.",
+    ],
+    afterAbout: [
+      {
+        title: "What you can do in the app",
+        items: [
+          { lead: "Landing page.", text: "A hero with a sample-stay slider, care options, caregivers, how it works, reviews and an FAQ." },
+          { lead: "Find a caregiver.", text: "Filter the directory by area, care type and pet size. Each caregiver has a profile with a month calendar that shows availability." },
+          { lead: "Request a stay.", text: "A multi-step booking form with validation, an error summary, and a pet photo that is resized in the browser. Busy days are checked against the caregiver’s calendar." },
+          { lead: "Two dashboards.", text: "A demo sign-in gives you a pet owner or a caregiver. Requests move through five states (requested, more information needed, confirmed, declined, cancelled), with messages and care updates. The caregiver sees the pet’s photo, name and care details." },
+          { lead: "My profile.", text: "Both roles can change their name and photo. Caregivers can also change their area, tagline, about text and price, and the change shows across the site." },
+          { lead: "No data leaves the browser.", text: "The demo state lives in React context and sessionStorage, and is cleared when the tab closes." },
+        ],
+      },
+      {
+        title: "How it was built",
+        items: [
+          { lead: "Design direction first.", text: "I wrote a design specification from references: palette, type scale, spacing, layout, motion and accessibility rules. I then built the home page to match an approved visual preview closely." },
+          { lead: "Design tokens in one place.", text: "Colors, fonts, type sizes, breakpoints and radii are defined once, in the Tailwind v4 theme file. Every component uses utilities and those tokens, with no BEM and no component stylesheets." },
+          { lead: "Components with one source of truth.", text: "There are 26 components. For example, one shared definition makes every input 44px high with 14px corners, so every form looks the same. Buttons, text links, chips, a segmented control, status badges, cards and a calendar all follow the same rules." },
+          { lead: "Accessibility built in.", text: "A skip link, visible focus rings, labelled fields with linked errors, aria-pressed and aria-current, 4.5:1 text contrast, keyboard-operable menus, and reduced-motion support." },
+          { lead: "A demo layer instead of a server.", text: "Sample accounts, requests and statuses live in a small provider, and route guards keep each dashboard for the right role." },
+          { lead: "Checked in real browsers.", text: "I scripted end-to-end checks with Playwright (sign-in, the dashboards, profile editing, keyboard use of the menu, the directory), and did a code-level accessibility and performance audit and fixed what it found." },
+        ],
+      },
+    ],
+    origin: [],
+    inside: [
+      "Stack: React 19, TypeScript, Vite, Tailwind CSS v4, React Router, Storybook, axe-core, Playwright and Vercel.",
+      "A landing page, a caregiver directory with profiles and calendars, a booking form, and two dashboards.",
+      "A component library in Storybook, with 26 components and 95 stories.",
+    ],
+    links: [
+      { href: "https://nearpaws.vercel.app/", label: "Live app" },
+      { href: "https://nearpaws-storybook.vercel.app", label: "Storybook" },
+    ],
+    sections: [
+      {
+        title: "My role & process",
+        text: ["I led the design and development of the project, using Claude Code as an AI-assisted coding tool to support implementation."],
+      },
+      {
+        title: "The component library",
+        items: [
+          { lead: "Coverage.", text: "26 components and 95 stories, each showing its real states: default, hint, required, filled, error and disabled for form fields; every status for the status badge; and so on. Only states that exist in the code are shown." },
+          { lead: "Accessibility checks.", text: "The Storybook accessibility panel shows axe results for each story. A script also opens every story in a headless browser and runs axe-core against WCAG 2.0 to 2.2 level A and AA plus best-practice rules. The published Storybook has 0 violations across all 95 stories. To confirm the check works, I injected known problems (a missing alt text, an unnamed button, low contrast) and it caught all three." },
+          { lead: "Realistic context.", text: "Each story renders inside the same shell as the app (fonts, router and demo state), so components look and behave as they do on the site." },
+          { lead: "Separate deployment.", text: "Storybook is its own Vercel project, built from the same repository with its own build command. It deploys independently of the app." },
+        ],
+      },
+      {
+        title: "Challenges and what I learned",
+        items: [
+          { lead: "State without a backend.", text: "Dashboards had to stay in sync: when an owner changes a pet’s photo, the caregiver sees it. A small provider plus sessionStorage kept this simple and survives a reload." },
+          { lead: "One design language.", text: "Inputs, links and toggles had to look the same on every page. Moving each of them into a single shared component removed the drift." },
+          { lead: "Accessibility as a test, not a hope.", text: "An automated check on every story catches regressions that eyes miss." },
+          { lead: "Real-world tooling.", text: "Storybook’s native dependency needs the Visual C++ runtime on Windows, and building it from Git Bash produces wrong story paths. Both are documented in the README." },
+        ],
+      },
+      {
+        title: "What I would do next",
+        text: ["A real backend and authentication, running the accessibility check in CI on every push, mapping components to code with Figma Code Connect, and unit tests for the booking validation."],
+      },
+      {
+        title: "Content disclaimer",
+        text: ["NearPaws is a fictional concept project. The caregiver photos are stock images sourced from Unsplash and do not represent actual caregivers. All prices, reviews, and availability details are fictional and included for demonstration purposes."],
+      },
+    ],
+    facts: [
+      { value: "26", label: "components" },
+      { value: "95", label: "Storybook stories" },
+      { value: "0", label: "accessibility violations" },
+      { value: "2", label: "dashboards: owner and caregiver" },
+    ],
+  },
+  {
+    slug: "groundwork",
+    n: 13,
+    title: "Groundwork",
+    kind: "Speculative concept",
+    category: "Product",
+    year: "2026",
+    role: "Product design & design engineering",
+    tags: "Product design · Design system · Accessibility",
+    subtitle: "An independent speculative concept: a post-sale project-operations tool for home-energy installers.",
+    image: "/images/gayane/groundwork.webp",
+    ratio: "md:aspect-[3/2]",
+    phone: "https://groundwork-concept.vercel.app/",
+    about: [
+      "After a home-energy contract is signed, projects stall quietly in permits and utility approvals while homeowners hear nothing.",
+      "Groundwork ranks projects by what is stuck and why, blocks stage changes until the checklist is done, and writes homeowner updates in plain language.",
+    ],
+    origin: [],
+    inside: [
+      "A ranking of projects by what is stuck and why.",
+      "Stage changes that are blocked until the checklist is done.",
+      "Homeowner updates written in plain language.",
+      "A design system of about 30 components.",
+      "Stack: React, TypeScript, Tailwind CSS, Storybook and Playwright.",
+    ],
+    links: [
+      { href: "https://groundwork-concept.vercel.app", label: "Live site" },
+      { href: "https://groundwork-concept.vercel.app/app", label: "Prototype" },
+      { href: "https://groundwork-concept.vercel.app/case-study", label: "Case study" },
+      { href: "https://groundwork-concept.vercel.app/storybook/", label: "Storybook" },
+    ],
+    sections: [
+      {
+        title: "My role & process",
+        text: ["I designed and built the working prototype, a design system of about 30 components, and the tests (50 unit and more than 110 end-to-end, including accessibility checks)."],
+      },
+      {
+        title: "Content disclaimer",
+        text: ["Independent speculative concept. All people, companies and data are fictional."],
+      },
+    ],
+    facts: [
+      { value: "~30", label: "components" },
+      { value: "50", label: "unit tests" },
+      { value: "110+", label: "end-to-end tests" },
+    ],
   },
   {
     slug: "nocturne",
