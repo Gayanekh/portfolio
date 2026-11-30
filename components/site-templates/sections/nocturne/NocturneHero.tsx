@@ -29,16 +29,17 @@ const ROLE_HOLD = 2.6;
 // A word rising letter by letter.
 // Each letter rises out of its own mask; the masks reach a little past the letter
 // on either side (padding, cancelled by a negative margin) so an italic letter's
-// lean is not clipped.
-function Letters({ field, className, delay }: { field: string; className: string; delay: number }) {
+// lean is not clipped. With `soft` there are no masks: each letter fades in as it rises a
+// little, so none ever shows cut off.
+function Letters({ field, className, delay, soft }: { field: string; className: string; delay: number; soft?: boolean }) {
   const { value, editing, node } = useField(field);
   const still = useStillAfterHydration();
   if (editing || still) return <span className={className}>{node}</span>;
   return (
     <span aria-label={value} className={className}>
       {[...value].map((char, i) => (
-        <span key={i} aria-hidden="true" className="-mb-[0.3em] -ml-[0.06em] -mr-[0.28em] inline-block overflow-hidden pb-[0.3em] pl-[0.06em] pr-[0.28em] align-bottom">
-          <motion.span className="inline-block" initial={{ y: "115%" }} animate={{ y: "0%" }} transition={{ duration: 1.2, ease, delay: delay + i * 0.045 }}>
+        <span key={i} aria-hidden="true" className={soft ? "inline-block align-bottom" : "-mb-[0.3em] -ml-[0.06em] -mr-[0.28em] inline-block overflow-hidden pb-[0.3em] pl-[0.06em] pr-[0.28em] align-bottom"}>
+          <motion.span className="inline-block" initial={soft ? { opacity: 0, y: "0.35em" } : { y: "115%" }} animate={soft ? { opacity: 1, y: "0em" } : { y: "0%" }} transition={{ duration: 1.2, ease, delay: delay + i * 0.045 }}>
             {char === " " ? " " : char}
           </motion.span>
         </span>
@@ -57,7 +58,7 @@ function RoleLine({ n }: { n: number }) {
   return <>{`${lead} ${role} `}</>;
 }
 
-export default function NocturneHero({ roles, targets }: { roles: number[]; targets: string[] }) {
+export default function NocturneHero({ roles, targets, softName }: { roles: number[]; targets: string[]; softName?: boolean }) {
   const { edit, navigate } = useTemplate();
   const first = useField("first").value;
   const last = useField("last").value;
@@ -151,11 +152,12 @@ export default function NocturneHero({ roles, targets }: { roles: number[]; targ
             <FieldValue field="eyebrow" />
           </motion.div>
           <h1 aria-label={`${first} ${last}`.trim()} className="m-0 flex flex-col">
-            <Letters field="first" delay={0.25} className="block font-display text-[length:clamp(3.5rem,11cqw,10.5rem)] font-light italic leading-[0.85] tracking-[-0.045em]" />
+            <Letters field="first" delay={0.25} soft={softName}className="block font-display text-[length:clamp(3.5rem,11cqw,10.5rem)] font-light italic leading-[0.85] tracking-[-0.045em]" />
             {" "}
             <Letters
               field="last"
               delay={0.55}
+              soft={softName}
               className="mt-[0.34em] block whitespace-nowrap pl-[0.06em] text-[length:clamp(1.75rem,5.6cqw,5.5rem)] font-semibold uppercase leading-[0.9] tracking-[-0.05em] @xl:pl-[9cqw]"
             />
           </h1>

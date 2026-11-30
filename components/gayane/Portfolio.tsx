@@ -16,7 +16,7 @@ import { gayaneTemplate } from "@/components/gayane/template";
 
 // The sections whose lists are shorter than Nocturne's: two disciplines, three
 // roles, nine projects (Portory, NearPaws, Groundwork and Portory's six templates), two figures per case study. About carries the contact too (./AboutContact).
-const Hero = () => <NocturneHero roles={[1, 2, 3]} targets={["uiux", "development"]} />;
+const Hero = () => <NocturneHero roles={[1, 2, 3]} targets={["uiux", "development"]} softName />;
 const WORKS = [1, 12, 13, 6, 7, 8, 9, 10, 11];
 const ALL_WORK = (
   <Link href="/gayane-khachatryan/work" className="inline-flex items-center gap-2 self-start rounded-[4px] border border-solid border-primary px-5 py-3 text-[14px] font-medium text-primary no-underline transition-colors duration-300 hover:bg-primary hover:text-card">
